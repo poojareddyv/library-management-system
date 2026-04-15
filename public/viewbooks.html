@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Books</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>View Books</h2>
+
+<table id="table">
+<tr>
+<th>Book Name</th>
+<th>Author</th>
+<th>Publisher</th>
+</tr>
+</table>
+
+<br>
+<a href="index.html">Back</a>
+
+</div>
+
+<script>
+
+let books = JSON.parse(localStorage.getItem("books")) || [];
+let table = document.getElementById("table");
+
+books.forEach(b=>{
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = b.book;
+row.insertCell(1).innerText = b.author;
+row.insertCell(2).innerText = b.publisher;
+
+});
+
+</script>
+
+</body>
+</html>

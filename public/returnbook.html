@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Return Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Return Book</h2>
+
+<table id="table">
+<tr>
+<th>Student Name</th>
+<th>Book Name</th>
+<th>Action</th>
+</tr>
+</table>
+
+<br>
+<a href="index.html">Back</a>
+
+</div>
+
+<script>
+
+let issued = JSON.parse(localStorage.getItem("issued")) || [];
+let table = document.getElementById("table");
+
+function loadIssued(){
+
+table.innerHTML = `
+<tr>
+<th>Student Name</th>
+<th>Book Name</th>
+<th>Action</th>
+</tr>
+`;
+
+issued.forEach((b,index)=>{
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = b.student;
+row.insertCell(1).innerText = b.book;
+
+row.insertCell(2).innerHTML =
+`<button onclick="returnBook(${index})">Return</button>`;
+
+});
+
+}
+
+function returnBook(index){
+
+issued.splice(index,1);
+
+localStorage.setItem("issued",JSON.stringify(issued));
+
+alert("Book Returned Successfully");
+
+loadIssued();
+
+}
+
+loadIssued();
+
+</script>
+
+</body>
+</html>

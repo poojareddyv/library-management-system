@@ -1,0 +1,137 @@
+body{
+margin:0;
+padding:0;
+font-family:Arial, sans-serif;
+height:100vh;
+background:url("library.webp") no-repeat center center/cover;
+position:relative;
+}
+
+/* BACKGROUND FADE OVERLAY */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.35);
+z-index:-1;
+}
+
+/* TITLE */
+h1{
+text-align:center;
+color:white;
+margin-top:130px;
+font-size:40px;
+}
+
+/* MENU */
+.menu{
+text-align:center;
+margin-top:30px;
+}
+
+/* FLOATING PREMIUM BUTTONS */
+.menu a{
+display:inline-block;
+padding:16px 32px;
+margin:10px;
+font-size:18px;
+letter-spacing:0.5px;
+color:white;
+text-decoration:none;
+
+background:rgba(0,0,0,0.85);
+border-radius:40px;
+
+border:1px solid rgba(255,255,255,0.15);
+
+transition:0.3s;
+
+animation:float 3s ease-in-out infinite;
+}
+
+/* FLOAT */
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-6px);}
+100%{transform:translateY(0px);}
+}
+
+/* GLASS HOVER */
+.menu a:hover{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.6);
+
+transform:translateY(-3px) scale(1.05);
+}
+
+/* BOX */
+.box{
+width:360px;
+margin:120px auto;
+background:rgba(255,255,255,0.92);
+padding:25px;
+border-radius:12px;
+text-align:center;
+}
+
+/* INPUT */
+input{
+width:90%;
+padding:12px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* BUTTON */
+button{
+padding:10px 20px;
+background:black;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+/* BACK */
+.box a{
+display:block;
+margin-top:10px;
+}
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+background:white;
+}
+
+th{
+background:black;
+color:white;
+padding:10px;
+border:1px solid #ccc;
+}
+
+td{
+padding:10px;
+text-align:center;
+border:1px solid #ccc;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+.small-box{
+width:220px;
+margin:20px auto;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(8px);
+padding:15px;
+border-radius:10px;
+text-align:center;
+color:white;
+}

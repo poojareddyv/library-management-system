@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Library Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1> Smart Library Management System</h1>
+
+<div class="menu">
+<a href="addbook.html">📘 Add Book</a>
+<a href="issuebook.html">📕 Issue Book</a>
+<a href="returnbook.html">📗 Return Book</a>
+<a href="viewbooks.html">📚 View Books</a>
+</div>
+
+<div class="small-box">
+<h4 id="totalBooks"></h4>
+<h4 id="issuedBooks"></h4>
+</div>
+
+<script>
+
+let books = JSON.parse(localStorage.getItem("books")) || [];
+let issued = JSON.parse(localStorage.getItem("issued")) || [];
+
+document.getElementById("totalBooks").innerText =
+"Total Books : " + books.length;
+
+document.getElementById("issuedBooks").innerText =
+"Issued Books : " + issued.length;
+
+</script>
+
+</body>
+</html>
